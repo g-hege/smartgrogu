@@ -133,7 +133,7 @@ class ShellyCloud
 
   def update_market_price
 
-    uri = URI("#{@shelly_uri}/v2/user/pp-ltu/#{Rails.application.credentials.shelly.live_tarif_token}")
+    uri = URI("#{Rails.application.credentials.shelly.live_tarif_url}")
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
     request = Net::HTTP::Post.new(uri.path, { 'Content-Type' => 'application/json' })
