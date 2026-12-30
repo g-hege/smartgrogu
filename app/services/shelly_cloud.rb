@@ -53,7 +53,11 @@ class ShellyCloud
       date_to = Date.today
       for import_day in import_date_from..date_to do
         total_day = import_day(device, import_day)
-        Rails.logger.info "import: #{device} #{import_day.strftime('%y-%m-%d')} -> #{total_day.round(2)} W/h"
+        if total_day
+          Rails.logger.info "import: #{device} #{import_day.strftime('%y-%m-%d')} -> #{total_day.round(2)} W/h"
+        else
+          Rails.logger.warn "import: #{device} #{import_day.strftime('%y-%m-%d')} -> skipped (no data or failed request)"
+        end
       end
     end
     'done'
